@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/judyt/OneDrive/Desktop/AI-Decision-Flow/AI-Decision-Flow/app/globals.css"],"sourcesContent":["html, body, #__next {\r\n  height: 100%;\r\n}\r\nbody {\r\n  margin: 0;\r\n  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;\r\n  color: #111827;\r\n}\r\n"],"names":[],"mappings":"AAAA;;;;AAGA"}}]
-}

@@ -1,6 +1,7 @@
 import type { RunStatus } from './types'
 
-const runs = new Map<string, RunStatus>()
+const g = globalThis as typeof globalThis & { __aiDecisionRuns?: Map<string, RunStatus> }
+const runs = g.__aiDecisionRuns ?? (g.__aiDecisionRuns = new Map())
 
 export function createRun(id: string): RunStatus {
   const r: RunStatus = { id, status: 'running', current: null, visited: [] }

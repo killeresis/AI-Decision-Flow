@@ -1,12 +1,41 @@
 {
   "nodes": [
-    { "id": "n1", "type": "decision", "data": { "title": "Start", "prompt": "Is this a support request?" }, "position": { "x": 0, "y": 0 } },
-    { "id": "n2", "type": "decision", "data": { "title": "Support", "prompt": "Route to support" }, "position": { "x": 300, "y": -100 } },
-    { "id": "n3", "type": "decision", "data": { "title": "Sales", "prompt": "Route to sales" }, "position": { "x": 300, "y": 100 } }
+    {
+      "id": "start",
+      "type": "decision",
+      "data": { "title": "Start", "prompt": "Is this a support request?" },
+      "position": { "x": 60, "y": 160 }
+    },
+    {
+      "id": "support",
+      "type": "decision",
+      "data": { "title": "Support", "prompt": "Route this to the support team." },
+      "position": { "x": 420, "y": 40 }
+    },
+    {
+      "id": "sales",
+      "type": "decision",
+      "data": { "title": "Sales", "prompt": "Route this to the sales team." },
+      "position": { "x": 420, "y": 280 }
+    }
   ],
   "edges": [
-    { "id": "e1", "source": "n1", "target": "n2", "label": "YES" },
-    { "id": "e2", "source": "n1", "target": "n3", "label": "NO" }
+    {
+      "id": "e-yes",
+      "source": "start",
+      "target": "support",
+      "sourceHandle": "YES",
+      "label": "YES",
+      "data": { "label": "YES" }
+    },
+    {
+      "id": "e-no",
+      "source": "start",
+      "target": "sales",
+      "sourceHandle": "NO",
+      "label": "NO",
+      "data": { "label": "NO" }
+    }
   ],
-  "input": { "text": "User says: I need help with my account." }
+  "input": "User says: I need help with my account."
 }

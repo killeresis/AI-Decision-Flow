@@ -1,67 +1,63 @@
-# AI-Decision-Flow
+# AI Decision Flow
 
-Phase 1 scaffold: Next.js (App Router) + TypeScript, Inngest, OpenAI, and components.
+Visual YES/NO decision workflows. Edit a graph in the browser, persist it locally, then run it through Inngest + OpenAI.
 
-Setup
-1. Install dependencies:
+## Setup
+
+Stay in this repo (`AI-Decision-Flow`). From the project folder:
 
 ```bash
 npm install
+cp .env.local.example .env.local
 ```
 
-2. Install runtime tools (Inngest dev server):
+Fill `.env.local`:
 
-```bash
-npx inngest-cli@latest dev
-```
+| Variable | Required | Notes |
+| --- | --- | --- |
+| `OPENAI_API_KEY` | For real AI branches | Without it, a local keyword fallback still walks the example tree |
+| `INNGEST_DEV` | Dev | Set to `1` so the SDK uses the Inngest Dev Server |
+| `INNGEST_EVENT_KEY` / `INNGEST_SIGNING_KEY` | Cloud only | Leave empty when using the Dev Server |
 
-Environment variables
-- `OPENAI_API_KEY` — your OpenAI key
-- `INNGEST_EVENT_KEY` or `INNGEST_SIGNING_KEY` — for Inngest (dev can use Inngest Dev Server)
+## How to run
 
-Run (dev)
+Two terminals:
 
 ```bash
 npm run dev
-# in a separate terminal:
-npm run inngest:dev
 ```
 
-Project structure
-- `app/` — UI + API routes
-- `components/workflow/` — React Flow canvas/nodes
-- `inngest/` — functions + client
-- `lib/` — types, graph helpers, OpenAI
-
-Notes
-- Shadcn UI setup requires running `npx shadcn-ui@latest init` and Tailwind setup; add later as needed.
-
-Inngest Dev Server
-
-Run the Inngest development server (connects to your local functions). Preferred: use the included npm script:
+(`npm run dev` uses webpack. Turbopack currently fails to load Tailwind's native CSS bindings on this Windows setup.)
 
 ```bash
 npm run inngest:dev
 ```
 
-Or run directly with `npx`:
+- UI: http://localhost:3000
+- Inngest Dev Server: http://localhost:8288 (should show `run-workflow` connected to `/api/inngest`)
 
-```bash
-npx inngest-cli@latest dev
-```
+## Demo steps
 
-If `npx` is not available on your system (Windows PowerShell), you can install the CLI globally and run:
+1. Open the UI. You should see **Start → Support / Sales**.
+2. Confirm Inngest Dev Server lists the `run-workflow` function.
+3. Keep the sample input (`I need help with my account`) and click **Start**.
+4. Watch the current node highlight, YES/NO colors, animated edges, and the logs panel.
+5. Reload the page — the graph is still there (`localStorage`).
+6. **Export JSON** / **Import JSON** (or use `sample-run.json`) to move a workflow.
 
-```bash
-npm install -g inngest-cli
-inngest dev
-```
+Expected path for the sample: Start (`Is this a support request?`) → **YES** → Support.
 
-Troubleshooting
-- If `npm run inngest:dev` fails because `npm`/`npx` are not found, ensure Node.js/npm are installed and on your PATH.
-- To send a quick test event to your example function:
+## Project structure
 
-```bash
-npx inngest-cli@latest send example.event --data '{}'
-```
+- `app/` — UI + API routes (`/api/workflow/run`, `/api/workflow/status`, `/api/inngest`)
+- `components/workflow/` — React Flow canvas and Decision nodes
+- `components/ui/` — Shadcn-style UI primitives
+- `inngest/` — client + functions
+- `lib/` — graph helpers, types, OpenAI, run store
 
+## Editor rules
+
+- Pan/zoom the canvas. Add / delete Decision nodes (title + prompt).
+- Each node has one **YES** (green) and one **NO** (red) source handle.
+- Validation: exactly one start (no incoming edge), max one YES and one NO out-edge per node.
+- Execution stops on a leaf, a missing matching edge, or invalid model output.

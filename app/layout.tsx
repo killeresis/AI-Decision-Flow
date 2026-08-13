@@ -1,16 +1,17 @@
 import './globals.css'
-import React from 'react'
+import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'AI Decision Flow',
-  description: 'Phase 1 scaffold'
+  description: 'Visual YES/NO decision workflows with Inngest and OpenAI',
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <main style={{ padding: 24 }}>{children}</main>
+        <main className="p-6">{children}</main>
       </body>
     </html>
   )

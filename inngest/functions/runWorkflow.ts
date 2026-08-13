@@ -6,8 +6,10 @@ import { createRun, getRun, updateRun } from '../../lib/runStore'
 import type { Branch, GraphEdge, GraphNode } from '../../lib/types'
 
 export const runWorkflow = inngest.createFunction(
-  { id: 'run-workflow' },
-  { event: 'workflow/run' },
+  {
+    id: 'run-workflow',
+    triggers: { event: 'workflow/run' },
+  },
   async ({ event, step }) => {
     const { runId, nodes, edges, input } = event.data as {
       runId: string
@@ -28,9 +30,10 @@ export const runWorkflow = inngest.createFunction(
       return startId
     })
 
+    let stepIndex = 0
     while (current) {
       const nodeId = current
-      const result = await step.run(`node-${nodeId}`, async () => {
+      const result = await step.run(`node-${stepIndex}-${nodeId}`, async () => {
         const node = nodes.find((n) => n.id === nodeId)
         if (!node) {
           updateRun(runId, { status: 'failed', current: nodeId, error: `Missing node ${nodeId}` })
@@ -72,4 +75,16 @@ export const runWorkflow = inngest.createFunction(
         await step.run(`complete-${nodeId}`, async () => {
           updateRun(runId, { status: 'completed', current: null })
         })
-        return { status: 'completed', lastNode: nodeId, d
+        return { status: 'completed', lastNode: nodeId, decision: result.decision }
+      }
+
+      current = result.nextId
+      stepIndex += 1
+    }
+
+    await step.run('complete', async () => {
+      updateRun(runId, { status: 'completed', current: null })
+    })
+    return { status: 'completed' }
+  },
+)

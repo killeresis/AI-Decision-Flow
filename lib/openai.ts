@@ -7,8 +7,8 @@ export function createOpenAI() {
   return new OpenAI({ apiKey })
 }
 
-function fallbackBranch(prompt: string, input: unknown): Branch {
-  const haystack = `${prompt}\n${typeof input === 'string' ? input : JSON.stringify(input)}`.toLowerCase()
+function fallbackBranch(_prompt: string, input: unknown): Branch {
+  const haystack = (typeof input === 'string' ? input : JSON.stringify(input)).toLowerCase()
   return /support|help|account|bug|issue|ticket/.test(haystack) ? 'YES' : 'NO'
 }
 

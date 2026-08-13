@@ -6,6 +6,7 @@ export type DecisionNodeData = {
   title: string
   prompt: string
   execState?: NodeExecState
+  onChange?: (id: string, patch: Partial<DecisionNodeData>) => void
 }
 
 export type GraphNode = {
