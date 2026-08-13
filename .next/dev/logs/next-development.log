@@ -1,0 +1,14 @@
+{"timestamp":"00:00:37.383","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:37.384","source":"Server","level":"LOG","message":"  We detected TypeScript in your project and reconfigured your tsconfig.json file for you."}
+{"timestamp":"00:00:37.386","source":"Server","level":"LOG","message":"  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:\n"}
+{"timestamp":"00:00:37.387","source":"Server","level":"LOG","message":"  \t- include was updated to add '.next/types/**/*.ts'"}
+{"timestamp":"00:00:37.391","source":"Server","level":"LOG","message":"  \t- include was updated to add '.next/dev/types/**/*.ts'"}
+{"timestamp":"00:00:37.392","source":"Server","level":"LOG","message":"  \t- plugins was updated to add { name: 'next' }"}
+{"timestamp":"00:00:37.392","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:37.393","source":"Server","level":"LOG","message":"  The following mandatory changes were made to your tsconfig.json:\n"}
+{"timestamp":"00:00:37.393","source":"Server","level":"LOG","message":"  \t- moduleResolution was set to bundler (to match modern bundler resolution)"}
+{"timestamp":"00:00:37.394","source":"Server","level":"LOG","message":"  \t- jsx was set to react-jsx (next.js uses the React automatic runtime)"}
+{"timestamp":"00:00:37.394","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:43.626","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:43.630","source":"Server","level":"LOG","message":"✓ Generated AGENTS.md and CLAUDE.md for AI agents. Set `agentRules: false` in next.config to disable."}
+{"timestamp":"00:08:31.635","source":"Server","level":"LOG","message":"○ Compiling /_not-found/page ..."}
