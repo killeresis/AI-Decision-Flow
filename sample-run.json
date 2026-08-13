@@ -1,0 +1,12 @@
+{
+  "nodes": [
+    { "id": "n1", "type": "decision", "data": { "title": "Start", "prompt": "Is this a support request?" }, "position": { "x": 0, "y": 0 } },
+    { "id": "n2", "type": "decision", "data": { "title": "Support", "prompt": "Route to support" }, "position": { "x": 300, "y": -100 } },
+    { "id": "n3", "type": "decision", "data": { "title": "Sales", "prompt": "Route to sales" }, "position": { "x": 300, "y": 100 } }
+  ],
+  "edges": [
+    { "id": "e1", "source": "n1", "target": "n2", "label": "YES" },
+    { "id": "e2", "source": "n1", "target": "n3", "label": "NO" }
+  ],
+  "input": { "text": "User says: I need help with my account." }
+}

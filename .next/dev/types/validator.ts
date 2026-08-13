@@ -65,6 +65,24 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../../app/api/workflow/run/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/workflow/run">> = Specific
+  const handler = {} as typeof import("../../../app/api/workflow/run/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/api/workflow/status/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/workflow/status">> = Specific
+  const handler = {} as typeof import("../../../app/api/workflow/status/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 
 
 

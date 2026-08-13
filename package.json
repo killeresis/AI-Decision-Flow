@@ -7,20 +7,26 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "inngest:dev": "npx inngest-cli@latest dev"
+    "inngest:dev": "npx inngest-cli@latest dev -u http://localhost:3000/api/inngest"
   },
   "dependencies": {
+    "@xyflow/react": "latest",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "inngest": "latest",
+    "lucide-react": "^0.544.0",
     "next": "latest",
+    "openai": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "reactflow": "latest",
-    "@xyflow/react": "latest",
-    "inngest": "latest",
-    "openai": "latest"
+    "tailwind-merge": "^3.3.1"
   },
   "devDependencies": {
-    "typescript": "latest",
+    "@tailwindcss/postcss": "^4.1.11",
+    "@types/node": "latest",
     "@types/react": "latest",
-    "@types/node": "latest"
+    "@types/react-dom": "latest",
+    "tailwindcss": "^4.1.11",
+    "typescript": "latest"
   }
 }
